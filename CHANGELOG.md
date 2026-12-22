@@ -2,6 +2,8 @@
 
 ### Unreleased
 
+- Add a `nokolexbor` adapter, based on the [nokolexbor](https://github.com/serpapi/nokolexbor) gem: the fastest adapter, most noticeably on large documents
+
 ### Version 1.35.0
 
 - `<link rel="stylesheet">` only reads local files when the html is a file path or

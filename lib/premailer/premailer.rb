@@ -122,10 +122,10 @@ class Premailer
   # unmergeable CSS rules to be preserved in the head (CssParser)
   attr_reader :unmergable_rules
 
-  # processed HTML document (Nokogiri/Nokogumbo)
+  # processed HTML document (Nokogiri/Nokogumbo/Nokolexbor)
   attr_reader :processed_doc
 
-  # source HTML document (Nokogiri/Nokogumbo)
+  # source HTML document (Nokogiri/Nokogumbo/Nokolexbor)
   attr_reader :doc
 
   # Warning levels
@@ -178,8 +178,8 @@ class Premailer
   # @option options [String] :input_encoding Manually specify the source documents encoding. This is a good idea. Default is ASCII-8BIT.
   # @option options [Boolean] :replace_html_entities Convert HTML entities to actual characters. Default is false.
   # @option options [Boolean] :escape_url_attributes URL Escapes href, src, and background attributes on elements. Default is true.
-  # @option options [Symbol] :adapter Which HTML parser to use, <tt>:nokogiri</tt>, <tt>:nokogiri_fast</tt> or <tt>:nokogumbo</tt>.  Default is <tt>:nokogiri</tt>.
-  # @option options [String] :output_encoding Output encoding option for Nokogiri adapter. Should be set to "US-ASCII" to output HTML entities instead of Unicode characters.
+  # @option options [Symbol] :adapter Which HTML parser to use, <tt>:nokogiri</tt>, <tt>:nokogiri_fast</tt>, <tt>:nokogumbo</tt> or <tt>:nokolexbor</tt> (requires the nokolexbor gem).  Default is <tt>:nokogiri</tt>.
+  # @option options [String] :output_encoding Output encoding option for the Nokogiri and Nokolexbor adapters. Should be set to "US-ASCII" to output HTML entities instead of Unicode characters.
   # @option options [Boolean] :create_shorthands Combine several properties into a shorthand one, e.g. font: style weight size. Default is true.
   # @option options [Boolean] :html_fragment Handle HTML fragment without any HTML content wrappers. Default is false.
   # @option options [Boolean] :drop_unmergeable_css_rules Do not include unmergeable css rules in a <tt><style><tt> tag. Default is false.
@@ -358,7 +358,7 @@ class Premailer
 
   # Load CSS included in <tt>style</tt> and <tt>link</tt> tags from an HTML document.
   def load_css_from_html! # :nodoc:
-    tags = @doc.search("link[@rel='stylesheet']:not([@data-premailer='ignore']), style:not([@data-premailer='ignore'])")
+    tags = @doc.search("link[rel='stylesheet']:not([data-premailer='ignore']), style:not([data-premailer='ignore'])")
     if tags
       tags.each do |tag|
         if tag.to_s.strip =~ /^<link/i && tag.attributes['href'] && media_type_ok?(tag.attributes['media']) && @options[:include_link_tags]
@@ -508,7 +508,7 @@ class Premailer
     escape_attrs = @options[:escape_url_attributes]
 
     ['href', 'src', 'background'].each do |attribute|
-      tags = doc.search("*[@#{attribute}]")
+      tags = doc.search("*[#{attribute}]")
 
       next if tags.empty?
 
@@ -542,7 +542,7 @@ class Premailer
       end
     end
 
-    doc.search("*[@style]").each do |el|
+    doc.search("*[style]").each do |el|
       el['style'] = CssParser.convert_uris(el.attributes['style'].to_s, base_uri)
     end
     doc
@@ -596,7 +596,7 @@ class Premailer
     properties = []
 
     # Get a list off CSS properties
-    @processed_doc.search("*[@style]").each do |el|
+    @processed_doc.search("*[style]").each do |el|
       el.attributes['style'].to_s.gsub(/([\w-]+)\s*:/i) do |_s|
         properties.push($1)
       end
@@ -621,7 +621,7 @@ class Premailer
 
     @client_support['attributes'].each do |attribute, data|
       next unless data['support'] >= @options[:warn_level]
-      if @doc.search("*[@#{attribute}]").length > 0
+      if @doc.search("*[#{attribute}]").length > 0
         warnings.push(
           {
             :message => "#{attribute} HTML attribute",

@@ -50,7 +50,7 @@ END_HTML
 		</html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
 
@@ -94,7 +94,7 @@ END_HTML
 		</body>
 		</html>
 END_HTML
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :preserve_styles => true, :adapter => adapter)
       premailer.to_inline_css
       assert_equal 1, premailer.processed_doc.search('head link').length
@@ -160,7 +160,7 @@ END_HTML
     </body> </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
 
@@ -323,13 +323,13 @@ END_HTML
     </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :remove_scripts => true, :adapter => adapter)
       premailer.to_inline_css
       assert_equal 0, premailer.processed_doc.search('script').length
     end
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :remove_scripts => false, :adapter => adapter)
       premailer.to_inline_css
       assert_equal 1, premailer.processed_doc.search('script').length
@@ -348,7 +348,7 @@ END_HTML
     </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       assert_match 'bgcolor="#FF0000"', premailer.to_inline_css
     end
@@ -396,7 +396,7 @@ END_HTML
     </body>
     </html>
 END_HTML
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       assert_match 'content: url(good.png)', premailer.to_inline_css
     end
@@ -413,7 +413,7 @@ END_HTML
     </body>
     </html>
 END_HTML
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       assert_match /content:\s*url\(data:image\/png;base64,LOTSOFSTUFF\)/, premailer.to_inline_css
     end
@@ -426,7 +426,7 @@ END_HTML
       </body></html>
     END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       pm.to_inline_css
       doc = pm.processed_doc
@@ -448,7 +448,7 @@ END_HTML
       </body></html>
     END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
       tds = premailer.processed_doc.search('td')
@@ -460,7 +460,7 @@ END_HTML
 
   def test_float_none_is_preserved_without_an_align_attribute
     preserve_options = [false, true]
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       preserve_options.each do |preserve|
         html = '<img src="#" style="display:inline;float:none !important">'
         pm = Premailer.new(html, :with_html_string => true, :adapter => adapter, :preserve_style_attribute => preserve)
@@ -475,7 +475,7 @@ END_HTML
 
   def test_float_alignment_keeps_supported_values
     alignments = ['left', 'right']
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       alignments.each do |alignment|
         html = "<img style='float: #{alignment} !important'>"
         pm = Premailer.new(html, :with_html_string => true, :adapter => adapter)
@@ -488,7 +488,7 @@ END_HTML
   end
 
   def test_unmappable_float_preserves_existing_alignment
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       html = '<style>img { float: none; }</style><img align="right">'
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       pm.to_inline_css
@@ -499,7 +499,7 @@ END_HTML
   end
 
   def test_float_conversion_can_be_disabled
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       html = '<img style="float: left">'
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter, :css_to_attributes => false)
       pm.to_inline_css
@@ -519,7 +519,7 @@ END_HTML
       </body></html>
     END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
       doc = premailer.processed_doc
@@ -543,7 +543,7 @@ END_HTML
       </body></html>
     END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
       tds = premailer.processed_doc.search('td')
@@ -563,7 +563,7 @@ END_HTML
     END_HTML
 
     expected = ['color: green; padding: 1px;'] * 2
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       premailer.to_inline_css
       styles = premailer.processed_doc.search('p').map { |p| p['style'] }

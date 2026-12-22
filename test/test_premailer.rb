@@ -37,28 +37,28 @@ class TestPremailer < Premailer::TestCase
   # end
 
   def test_detecting_html
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('base.html', :adapter => adapter)
       refute @premailer.xhtml?, "Using: #{adapter}"
     end
   end
 
   def test_detecting_xhtml
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('xhtml.html', :adapter => adapter)
       assert @premailer.xhtml?, "Using: #{adapter}"
     end
   end
 
   def test_detecting_plain_text
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('plain.txt', :adapter => adapter)
       refute @premailer.xhtml?, "Using: #{adapter}"
     end
   end
 
   def test_self_closing_xhtml_tags
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('xhtml.html', :adapter => adapter)
       assert_match /<br\s*\/>/, @premailer.to_s, "Using: #{adapter}"
       assert_match /<br\s*\/>/, @premailer.to_inline_css, "Using: #{adapter}"
@@ -66,7 +66,7 @@ class TestPremailer < Premailer::TestCase
   end
 
   def test_non_self_closing_html_tags
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('html4.html', :adapter => adapter)
       assert_match /<br>/, @premailer.to_s, "Using: #{adapter}"
       assert_match /<br>/, @premailer.to_inline_css, "Using: #{adapter}"
@@ -82,7 +82,7 @@ END_HTML
 
     qs = 'testing=123'
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :link_query_string => qs, :adapter => adapter)
       premailer.to_inline_css
       refute_match /testing=123/, premailer.processed_doc.search('a').first.attributes['href'].to_s, "Using: #{adapter}"
@@ -100,7 +100,7 @@ END_HTML
 
     qs = 'testing=123'
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(html, :with_html_string => true, :link_query_string => qs, :adapter => adapter)
       premailer.to_inline_css
       assert_match /testing=123/, premailer.processed_doc.search('area').first.attributes['href'].to_s, "Using: #{adapter}"
@@ -108,7 +108,7 @@ END_HTML
   end
 
   def test_preserving_ignored_style_elements
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       local_setup('ignore.html', :adapter => adapter)
 
       assert_nil @doc.at('h1')['style'], "Using: #{adapter}"
@@ -116,7 +116,7 @@ END_HTML
   end
 
   def test_preserving_ignored_link_elements
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       local_setup('ignore.html', :adapter => adapter)
 
       assert_nil @doc.at('body')['style'], "Using: #{adapter}"
@@ -124,7 +124,7 @@ END_HTML
   end
 
   def test_importing_local_css
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       local_setup('base.html', :adapter => adapter)
 
       # noimport.css (print stylesheet) sets body { background } to red
@@ -136,7 +136,7 @@ END_HTML
   end
 
   def test_css_to_attributes
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       html = '<table><td style="background-color: #FFF;"></td></table>'
       premailer = Premailer.new(html, { :with_html_string => true, :adapter => adapter, :css_to_attributes => true })
       premailer.to_inline_css
@@ -157,7 +157,7 @@ END_HTML
       'cross-fade(linear-gradient(red, blue), url("image.png"), 50%)'
     ]
     preserve_style_options = [false, true]
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       gradients.each do |gradient|
         preserve_style_options.each do |preserve_style|
           html = "<table style='background-image: #{gradient}'><tr><td>hi</td></tr></table>"
@@ -179,7 +179,7 @@ END_HTML
 
   def test_background_urls_still_become_html_attributes
     images = ['image.png', 'linear-gradient(red,blue).png']
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       images.each do |image|
         html = "<table style='background-image: url(\"#{image}\")'><tr><td>hi</td></tr></table>"
         premailer = Premailer.new(html, with_html_string: true, adapter: adapter)
@@ -192,7 +192,7 @@ END_HTML
   end
 
   def test_avoid_changing_css_to_attributes
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       html = '<table><td style="background-color: #FFF;"></td></table>'
       premailer = Premailer.new(html, { :with_html_string => true, :adapter => adapter, :css_to_attributes => false })
       premailer.to_inline_css
@@ -201,7 +201,7 @@ END_HTML
   end
 
   def test_importing_remote_css
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       remote_setup('base.html', :adapter => adapter)
 
       # noimport.css (print stylesheet) sets body { background } to red
@@ -213,14 +213,14 @@ END_HTML
   end
 
   def test_link_tag_integrity_match_inlines_css
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       doc = inline_with_integrity_link("sha384-#{Digest::SHA384.base64digest(INTEGRITY_CSS)}", :adapter => adapter)
       assert_match /color: red/, doc.at('p')['style'], "Using: #{adapter}"
     end
   end
 
   def test_link_tag_integrity_mismatch_drops_css
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       doc = inline_with_integrity_link("sha384-#{Digest::SHA384.base64digest('p { color: blue; }')}", :adapter => adapter)
       assert_nil doc.at('p')['style'], "Using: #{adapter}"
     end
@@ -233,7 +233,7 @@ END_HTML
   end
 
   def test_link_tag_without_integrity_inlines_css
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       doc = inline_with_integrity_link(nil, :adapter => adapter)
       assert_match /color: red/, doc.at('p')['style'], "Using: #{adapter}"
     end
@@ -244,7 +244,7 @@ END_HTML
 
     css_string = File.read(File.join(files_base, 'import.css'))
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new(File.join(files_base, 'no_css.html'), { :css_string => css_string, :adapter => adapter })
       premailer.to_inline_css
       @doc = premailer.processed_doc
@@ -267,7 +267,7 @@ END_HTML
   end
 
   def test_initialize_can_accept_io_object
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       io = StringIO.new('hi mom')
       premailer = Premailer.new(io, :adapter => adapter)
       assert_match /hi mom/, premailer.to_inline_css, "Using: #{adapter}"
@@ -275,7 +275,7 @@ END_HTML
   end
 
   def test_initialize_can_accept_html_string
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       premailer = Premailer.new('<p>test</p>', :with_html_string => true, :adapter => adapter)
       assert_match /test/, premailer.to_inline_css, "Using: #{adapter}"
     end
@@ -289,7 +289,7 @@ END_HTML
 		</body> </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter, :escape_url_attributes => false)
       pm.to_inline_css
       doc = pm.processed_doc
@@ -307,7 +307,7 @@ END_HTML
 		</body> </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :remove_ids => true, :adapter => adapter)
       pm.to_inline_css
       doc = pm.processed_doc
@@ -326,7 +326,7 @@ END_HTML
     <div contenteditable="true" id="editable"> Test </div>
     </body> </html>
     ___
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :reset_contenteditable => true, :adapter => adapter)
       pm.to_inline_css
       doc = pm.processed_doc
@@ -342,7 +342,7 @@ END_HTML
     </body></html>
     HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       assert_match /\n/, pm.to_inline_css, "Using: #{adapter}"
     end
@@ -363,7 +363,7 @@ END_HTML
 		</body> </html>
 END_HTML
 
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter)
       pm.to_inline_css
       doc = pm.processed_doc
@@ -491,7 +491,7 @@ END_HTML
   end
 
   def test_html_fragment_with_default_encoding
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new('<p class="a">é</p>', with_html_string: true, css_string: '.a { color: red }', html_fragment: true, adapter: adapter)
       assert_equal '<p class="a" style="color: red;">é</p>', pm.to_inline_css, "Using: #{adapter}"
       assert_equal 'é', pm.to_plain_text, "Using: #{adapter}"
@@ -705,7 +705,7 @@ END_HTML
   end
 
   def test_cleanup_frees_memory_and_output_is_usable
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new('<p>test</p>', :with_html_string => true, :adapter => adapter)
       result = pm.to_inline_css
       pm.cleanup!

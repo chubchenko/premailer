@@ -30,7 +30,7 @@ parser = OptionParser.new do |opts|
     mode = v
   end
 
-  opts.on("--adapter ADAPTER", [:nokogiri, :nokogiri_fast, :nokogumbo], "Adapter: nokogiri, nokogiri_fast or nokogumbo (default: #{options[:adapter]}") do |v|
+  opts.on("--adapter ADAPTER", [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor], "Adapter: nokogiri, nokogiri_fast, nokogumbo or nokolexbor (default: #{options[:adapter]}") do |v|
     options[:adapter] = v
   end
 

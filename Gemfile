@@ -22,3 +22,4 @@ gem 'rake', group: :development
 gem 'nokogiri', '~> 1.16', group: :development
 gem 'maxitest', group: :development # add_development_dependency
 gem "bundler", ">= 1.3", group: :development
+gem "nokolexbor", group: :development

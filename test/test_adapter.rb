@@ -14,18 +14,24 @@ class TestAdapter < Premailer::TestCase
     assert_equal 'Premailer::Adapter::NokogiriFast', Premailer::Adapter.use.name
     Premailer::Adapter.use = :nokogumbo
     assert_equal 'Premailer::Adapter::Nokogumbo', Premailer::Adapter.use.name
+    Premailer::Adapter.use = :nokolexbor
+    assert_equal 'Premailer::Adapter::Nokolexbor', Premailer::Adapter.use.name
+  ensure
+    Premailer::Adapter.use = :nokogiri
   end
 
   def test_adapters_are_findable_by_symbol
     assert_equal 'Premailer::Adapter::Nokogiri', Premailer::Adapter.find(:nokogiri).name
     assert_equal 'Premailer::Adapter::NokogiriFast', Premailer::Adapter.find(:nokogiri_fast).name
     assert_equal 'Premailer::Adapter::Nokogumbo', Premailer::Adapter.find(:nokogumbo).name
+    assert_equal 'Premailer::Adapter::Nokolexbor', Premailer::Adapter.find(:nokolexbor).name
   end
 
   def test_adapters_are_findable_by_class
     assert_equal 'Premailer::Adapter::Nokogiri', Premailer::Adapter.find(Premailer::Adapter::Nokogiri).name
     assert_equal 'Premailer::Adapter::NokogiriFast', Premailer::Adapter.find(Premailer::Adapter::NokogiriFast).name
     assert_equal 'Premailer::Adapter::Nokogumbo', Premailer::Adapter.find(Premailer::Adapter::Nokogumbo).name
+    assert_equal 'Premailer::Adapter::Nokolexbor', Premailer::Adapter.find(Premailer::Adapter::Nokolexbor).name
   end
 
   def test_raises_argument_error

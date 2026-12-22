@@ -6,7 +6,7 @@
 RUNS=20 ADAPTER=nokogiri EMAIL=foundation bundle exec rake benchmark
 ```
 
-`RUNS` sets how many calls each median takes (20 by default), `ADAPTER` the adapter (`nokogiri` by default, also `nokogiri_fast` or `nokogumbo`), and `EMAIL` a pattern the file names must match. Compare two versions by running it on each, on the same machine, a few times: timings move by a few percent from one run to the next, allocations don't.
+`RUNS` sets how many calls each median takes (20 by default), `ADAPTER` the adapter (`nokogiri` by default, also `nokogiri_fast`, `nokogumbo` or `nokolexbor`), and `EMAIL` a pattern the file names must match. Compare two versions by running it on each, on the same machine, a few times: timings move by a few percent from one run to the next, allocations don't.
 
 ## Emails
 
