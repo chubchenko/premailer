@@ -46,10 +46,16 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
+    nokogiri (1.19.7-arm64-darwin)
+      racc (~> 1.4)
     nokogiri (1.19.7-java)
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
+    nokolexbor (0.8.0)
+    nokolexbor (0.8.0-aarch64-linux)
+    nokolexbor (0.8.0-arm64-darwin)
+    nokolexbor (0.8.0-x86_64-linux)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -112,6 +118,7 @@ GEM
 
 PLATFORMS
   aarch64-linux
+  arm64-darwin-25
   java
   ruby
   x86_64-linux
@@ -122,6 +129,7 @@ DEPENDENCIES
   jruby-openssl
   maxitest
   nokogiri (~> 1.16)
+  nokolexbor
   premailer!
   pry
   rake

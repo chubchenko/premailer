@@ -5,16 +5,19 @@ class Premailer
   # * nokogiri
   # * nokogiri_fast
   # * nokogumbo
+  # * nokolexbor
   module Adapter
     autoload :Nokogiri, 'premailer/adapter/nokogiri'
     autoload :NokogiriFast, 'premailer/adapter/nokogiri_fast'
     autoload :Nokogumbo, 'premailer/adapter/nokogumbo'
+    autoload :Nokolexbor, 'premailer/adapter/nokolexbor'
 
     # adapter to required file mapping.
     REQUIREMENT_MAP = [
       ["nokogiri", :nokogiri],
       ["nokogiri", :nokogiri_fast],
-      ["nokogumbo", :nokogumbo]
+      ["nokogumbo", :nokogumbo],
+      ["nokolexbor", :nokolexbor]
     ].freeze
 
     # Returns the adapter to use.
@@ -32,6 +35,7 @@ class Premailer
       return :nokogiri if defined?(::Nokogiri)
       return :nokogiri_fast if defined?(::NokogiriFast)
       return :nokogumbo if defined?(::Nokogumbo)
+      return :nokolexbor if defined?(::Nokolexbor)
 
       REQUIREMENT_MAP.each do |(library, adapter)|
         require library
@@ -40,7 +44,7 @@ class Premailer
         next
       end
 
-      raise "No suitable adapter for Premailer was found, please install nokogiri or nokogumbo"
+      raise "No suitable adapter for Premailer was found, please install nokogiri, nokogumbo or nokolexbor"
     end
 
     # Sets the adapter to use.

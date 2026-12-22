@@ -47,6 +47,7 @@ elements, including styles retained in HTML with `preserve_styles: true`.
 1. nokogiri (default)
 2. nokogiri_fast (20x speed, more memory)
 3. nokogumbo
+4. nokolexbor (fastest, most noticeably on large documents; add `gem 'nokolexbor'` to your Gemfile)
 
 (hpricot adapter removed, use `~>1.9.0` version if you need it)
 
@@ -55,6 +56,11 @@ Picking an adapter:
 ```ruby
 Premailer::Adapter.use = :nokogiri_fast
 ```
+
+The nokolexbor adapter parses and writes HTML5, like nokogumbo. `processed_doc` is then a
+[Nokolexbor](https://github.com/serpapi/nokolexbor) document: its `search` takes standard CSS (`[href]`, not
+Nokogiri's `[@href]`) and it has no `to_xhtml`. With `html_fragment: true`, `:root` rules match nothing, while the
+other adapters apply them to every top-level element.
 
 When converting image CSS to HTML attributes, only `float: left` and
 `float: right` become `align` attributes. Other values, such as `float: none`,

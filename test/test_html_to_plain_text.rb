@@ -48,7 +48,7 @@ END_HTML
 
   def test_plain_text_omits_preserved_style_metadata
     html = '<body><style>@media screen { p { color: red; } }</style><p>Hello</p><script>hidden()</script></body>'
-    [:nokogiri, :nokogiri_fast, :nokogumbo].each do |adapter|
+    [:nokogiri, :nokogiri_fast, :nokogumbo, :nokolexbor].each do |adapter|
       pm = Premailer.new(html, :with_html_string => true, :adapter => adapter, :preserve_styles => true)
       assert_equal 'Hello', pm.to_plain_text, "Using: #{adapter}"
       assert_match /@media/, pm.to_inline_css
